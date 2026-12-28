@@ -614,14 +614,14 @@
     // ==============================
     // 1. SUPABASE + GOOGLE SHEETS
     // ==============================
-    const SUPABASE_URL = 'SUA_SUPABASE_URL';
-    const SUPABASE_PUBLISHABLE_KEY = 'SUA_SUPABASE_PUBLISHABLE_KEY';
-    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwZ2ztsnz42auTI6DZYuQ68qHW3EAeFZa4DSooABq4Yv7PAv4YQH7oKd4r2aokyGU4b/exec';
+    const SUPABASE_URL = 'https://hpjhiozgdshgaxszznxc.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ukH9YqD5SdBTPXtG3xbc8A_lkwJIW0M';
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbze5lWf1hExFGXeA6ROn3Nlt-ohDIoZ9_ewvzfTSYH-GtVseJ7x7YyAt5XmcNqnQP6t7Q/exec';
 
     const supabaseClient =
       window.supabase &&
       SUPABASE_URL.startsWith('http') &&
-      SUPABASE_PUBLISHABLE_KEY !== 'SUA_SUPABASE_PUBLISHABLE_KEY'
+      SUPABASE_PUBLISHABLE_KEY !== 'sb_publishable_ukH9YqD5SdBTPXtG3xbc8A_lkwJIW0M'
         ? window.supabase.createClient(
             SUPABASE_URL.trim().replace(/\/+$/, ''),
             SUPABASE_PUBLISHABLE_KEY.trim()
@@ -709,7 +709,7 @@
     }
 
     // ==============================
-    // 5. ENVIO RSVP
+    // 5. ENVIO CONFIRMAÇÃO (RSVP)
     // ==============================
     const formRsvp = document.getElementById('form-rsvp');
     const statusRsvp = document.getElementById('rsvp-status');
@@ -736,15 +736,15 @@
 
       try {
         if (supabaseClient) {
-          const { error } = await supabaseClient.from('rsvps').insert([payload]);
+          const { error } = await supabaseClient.from('confirmacao').insert([payload]);
           if (error) throw error;
         } else {
-          const lista = JSON.parse(localStorage.getItem('kj_rsvps_privado') || '[]');
+          const lista = JSON.parse(localStorage.getItem('kj_confirmacao_privado') || '[]');
           lista.push({ ...payload, created_at: new Date().toISOString() });
-          localStorage.setItem('kj_rsvps_privado', JSON.stringify(lista));
+          localStorage.setItem('kj_confirmacao_privado', JSON.stringify(lista));
         }
 
-        enviarParaPlanilha('rsvps', payload);
+        enviarParaPlanilha('confirmacao', payload);
         formRsvp.reset();
         renderCompanionInputs();
         setStatus(statusRsvp, 'Presença confirmada com sucesso!', 'ok');
@@ -777,7 +777,7 @@
 
       try {
         if (supabaseClient) {
-          const { error } = await supabaseClient.from('mensagens_noivos').insert([payload]);
+          const { error } = await supabaseClient.from('mensagens').insert([payload]);
           if (error) throw error;
         } else {
           const lista = JSON.parse(localStorage.getItem('kj_mensagens_privado') || '[]');
@@ -785,7 +785,7 @@
           localStorage.setItem('kj_mensagens_privado', JSON.stringify(lista));
         }
 
-        enviarParaPlanilha('mensagens_noivos', payload);
+        enviarParaPlanilha('mensagens', payload);
         formMsg.reset();
         setStatus(statusMsg, 'Mensagem enviada com carinho para Karina & Jardel!', 'ok');
       } catch (err) {
