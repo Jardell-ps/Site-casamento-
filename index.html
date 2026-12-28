@@ -621,12 +621,15 @@
     const supabaseClient =
       window.supabase &&
       SUPABASE_URL.startsWith('http') &&
-      SUPABASE_PUBLISHABLE_KEY !== 'sb_publishable_ukH9YqD5SdBTPXtG3xbc8A_lkwJIW0M'
+      SUPABASE_PUBLISHABLE_KEY &&
+      !SUPABASE_PUBLISHABLE_KEY.startsWith('SUA_')
         ? window.supabase.createClient(
             SUPABASE_URL.trim().replace(/\/+$/, ''),
             SUPABASE_PUBLISHABLE_KEY.trim()
           )
         : null;
+
+    console.log('[Diagnóstico] Supabase inicializado?', Boolean(supabaseClient));
 
     function enviarParaPlanilha(table, record) {
       if (!GOOGLE_SCRIPT_URL || !GOOGLE_SCRIPT_URL.startsWith('http')) return;
@@ -638,7 +641,9 @@
           table,
           record: { ...record, created_at: new Date().toISOString() }
         })
-      }).catch(() => {});
+      })
+        .then(() => console.log(`[Planilha] Requisição enviada para "${table}"`))
+        .catch((err) => console.error('[Planilha] Falha ao enviar:', err));
     }
 
     // ==============================
@@ -736,9 +741,12 @@
 
       try {
         if (supabaseClient) {
-          const { error } = await supabaseClient.from('confirmacao').insert([payload]);
+          console.log('[Supabase] Enviando para "confirmacao":', payload);
+          const { data, error, status } = await supabaseClient.from('confirmacao').insert([payload]);
+          console.log('[Supabase] Resposta "confirmacao":', { status, data, error });
           if (error) throw error;
         } else {
+          console.warn('[Supabase] Cliente nulo — salvando apenas no localStorage.');
           const lista = JSON.parse(localStorage.getItem('kj_confirmacao_privado') || '[]');
           lista.push({ ...payload, created_at: new Date().toISOString() });
           localStorage.setItem('kj_confirmacao_privado', JSON.stringify(lista));
@@ -749,6 +757,7 @@
         renderCompanionInputs();
         setStatus(statusRsvp, 'Presença confirmada com sucesso!', 'ok');
       } catch (err) {
+        console.error('[Supabase] Erro ao enviar confirmação:', err);
         setStatus(statusRsvp, `Erro ao enviar: ${err.message || 'tente novamente em instantes.'}`, 'err');
       } finally {
         btnRsvp.disabled = false;
@@ -777,9 +786,12 @@
 
       try {
         if (supabaseClient) {
-          const { error } = await supabaseClient.from('mensagens').insert([payload]);
+          console.log('[Supabase] Enviando para "mensagens":', payload);
+          const { data, error, status } = await supabaseClient.from('mensagens').insert([payload]);
+          console.log('[Supabase] Resposta "mensagens":', { status, data, error });
           if (error) throw error;
         } else {
+          console.warn('[Supabase] Cliente nulo — salvando apenas no localStorage.');
           const lista = JSON.parse(localStorage.getItem('kj_mensagens_privado') || '[]');
           lista.push({ ...payload, created_at: new Date().toISOString() });
           localStorage.setItem('kj_mensagens_privado', JSON.stringify(lista));
@@ -789,6 +801,7 @@
         formMsg.reset();
         setStatus(statusMsg, 'Mensagem enviada com carinho para Karina & Jardel!', 'ok');
       } catch (err) {
+        console.error('[Supabase] Erro ao enviar mensagem:', err);
         setStatus(statusMsg, `Erro ao enviar: ${err.message || 'tente novamente em instantes.'}`, 'err');
       } finally {
         btnMsg.disabled = false;
