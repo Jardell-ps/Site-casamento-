@@ -47,30 +47,39 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(248, 245, 239, 0.92);
+      background: rgba(248, 245, 239, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid rgba(104, 115, 77, 0.18);
-      padding: 0.75rem 1rem;
+      padding: 0.65rem 0.75rem;
     }
     nav ul {
       list-style: none;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.9rem 1.4rem;
+      flex-wrap: nowrap;
+      justify-content: safe center;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 0.85rem 1.2rem;
       max-width: 960px;
       margin: 0 auto;
     }
+    nav ul::-webkit-scrollbar { display: none; }
+    nav li { flex: 0 0 auto; }
     nav a {
+      display: inline-block;
+      padding: 0.25rem 0.15rem;
+      white-space: nowrap;
       text-decoration: none;
-      font-size: 0.76rem;
-      letter-spacing: 0.14em;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--olive);
       font-weight: 500;
       transition: opacity 0.2s;
     }
     nav a:hover { opacity: 0.65; }
+    section[id] { scroll-margin-top: 68px; }
 
     .container {
       max-width: 980px;
@@ -547,7 +556,7 @@
           </div>
           <div id="qtd-acomp-wrap" style="display:none;">
             <label for="rsvp-qtd-acomp">Quantos acompanhantes?</label>
-            <input id="rsvp-qtd-acomp" type="number" min="1" max="10" value="1" />
+            <input id="rsvp-qtd-acomp" type="number" inputmode="numeric" min="1" max="10" value="1" />
           </div>
         </div>
 
@@ -683,7 +692,7 @@
     const inputQtd = document.getElementById('rsvp-qtd-acomp');
     const containerNomes = document.getElementById('acomp-nomes-container');
 
-    function renderCompanionInputs() {
+    function renderCompanionInputs(normalizeValue = false) {
       const show = selVai.value === 'sim';
       wrapQtd.style.display = show ? 'block' : 'none';
       containerNomes.style.display = show ? 'block' : 'none';
@@ -691,8 +700,23 @@
         containerNomes.innerHTML = '';
         return;
       }
-      const qtd = Math.min(10, Math.max(1, parseInt(inputQtd.value, 10) || 1));
-      inputQtd.value = qtd;
+
+      const raw = inputQtd.value.trim();
+      if (raw === '') {
+        containerNomes.innerHTML = '';
+        return;
+      }
+
+      let qtd = parseInt(raw, 10);
+      if (Number.isNaN(qtd)) return;
+
+      if (normalizeValue) {
+        qtd = Math.min(10, Math.max(1, qtd));
+        inputQtd.value = qtd;
+      } else if (qtd < 1 || qtd > 10) {
+        return;
+      }
+
       containerNomes.innerHTML = '';
       for (let i = 1; i <= qtd; i++) {
         const div = document.createElement('div');
@@ -705,8 +729,11 @@
         containerNomes.appendChild(div);
       }
     }
-    selVai.addEventListener('change', renderCompanionInputs);
-    inputQtd.addEventListener('input', renderCompanionInputs);
+
+    selVai.addEventListener('change', () => renderCompanionInputs(true));
+    inputQtd.addEventListener('input', () => renderCompanionInputs(false));
+    inputQtd.addEventListener('blur', () => renderCompanionInputs(true));
+    inputQtd.addEventListener('change', () => renderCompanionInputs(true));
 
     function setStatus(el, msg, type) {
       el.textContent = msg;
@@ -754,7 +781,7 @@
 
         enviarParaPlanilha('confirmacao', payload);
         formRsvp.reset();
-        renderCompanionInputs();
+        renderCompanionInputs(true);
         setStatus(statusRsvp, 'Presença confirmada com sucesso!', 'ok');
       } catch (err) {
         console.error('[Supabase] Erro ao enviar confirmação:', err);
