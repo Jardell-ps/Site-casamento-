@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg-cream: #f8f5ef;
@@ -169,7 +168,6 @@
       margin-bottom: 1.2rem;
     }
 
-    /* Fotos de Cerimônia e Recepção */
     .church-photo-wrap {
       margin: 0.8rem auto 1.2rem;
       max-width: 340px;
@@ -186,7 +184,6 @@
       display: block;
     }
 
-    /* Mensagem fixada dos noivos */
     .pinned-message {
       background: var(--olive-soft);
       border: 1px solid var(--border);
@@ -214,7 +211,6 @@
       line-height: 1.5;
     }
 
-    /* Calendário Agosto 2027 */
     .calendar-wrap {
       max-width: 340px;
       margin: 1.4rem auto 1.5rem;
@@ -252,7 +248,6 @@
       font-weight: 700;
     }
 
-    /* Grid 2 colunas */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -303,13 +298,13 @@
       transition: background 0.2s, opacity 0.2s;
     }
     .btn:hover { opacity: 0.88; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-outline {
       background: transparent;
       color: var(--olive);
     }
     .btn-outline:hover { background: var(--olive-soft); }
 
-    /* Formulários */
     form {
       text-align: left;
       max-width: 540px;
@@ -392,7 +387,6 @@
 
   <main class="container">
 
-    <!-- HERO -->
     <section id="inicio" class="card-arco">
       <div class="monograma">K &amp; J</div>
       <h1 class="hero-title">Karina &amp; Jardel</h1>
@@ -410,7 +404,6 @@
       </div>
     </section>
 
-    <!-- NOSSO DIA / CALENDÁRIO -->
     <section id="nosso-dia" class="card-arco">
       <div class="monograma">K &amp; J</div>
       <h2 class="section-title">Nosso Dia</h2>
@@ -439,7 +432,6 @@
       </p>
     </section>
 
-    <!-- CERIMÔNIA E RECEPÇÃO -->
     <section id="local" class="grid-2">
       <div class="card-arco compact">
         <h2 class="section-title" style="font-size: 1.75rem;">Cerimônia</h2>
@@ -464,7 +456,7 @@
         <p class="section-sub">Logo após a cerimônia</p>
 
         <div class="church-photo-wrap">
-          <img src="local.jpeg" alt="Ambiente da recepção do casamento de Karina e Jardel" />
+          <img src="local.jpeg" alt="Recepção do casamento de Karina e Jardel em Mantena - MG" />
         </div>
 
         <p style="font-size: 0.92rem; margin-bottom: 0.8rem;">
@@ -478,7 +470,6 @@
       </div>
     </section>
 
-    <!-- MANUAL MADRINHAS E PADRINHOS -->
     <section id="manual" class="grid-2">
       <div class="card-arco compact">
         <div class="monograma">K &amp; J</div>
@@ -510,7 +501,6 @@
       </div>
     </section>
 
-    <!-- PARA O GRANDE DIA -->
     <section class="card-arco">
       <div class="monograma">K &amp; J</div>
       <h2 class="section-title" style="font-size: 1.95rem;">Para o Grande Dia</h2>
@@ -528,7 +518,6 @@
       </div>
     </section>
 
-    <!-- CONFIRMAÇÃO DE PRESENÇA -->
     <section id="rsvp" class="card-arco">
       <div class="monograma">K &amp; J</div>
       <h2 class="section-title" style="font-size: 1.95rem;">Confirmação de Presença</h2>
@@ -539,7 +528,7 @@
       <form id="form-rsvp">
         <div class="form-group">
           <label for="rsvp-nome">Nome completo *</label>
-          <input id="rsvp-nome" type="text" required placeholder="Ex: Maria Clara Souza" />
+          <input id="rsvp-nome" type="text" required maxlength="120" placeholder="Ex: Maria Clara Souza" />
         </div>
 
         <div class="form-group">
@@ -565,17 +554,16 @@
 
         <div class="form-group" style="margin-top: 1.15rem;">
           <label for="rsvp-msg">Mensagem para os noivos (opcional)</label>
-          <textarea id="rsvp-msg" rows="3" placeholder="Deixe uma palavra de carinho para Karina &amp; Jardel..."></textarea>
+          <textarea id="rsvp-msg" rows="3" maxlength="1000" placeholder="Deixe uma palavra de carinho para Karina &amp; Jardel..."></textarea>
         </div>
 
         <div style="text-align:center;">
-          <button type="submit" class="btn">Confirmar presença</button>
+          <button id="btn-rsvp" type="submit" class="btn">Confirmar presença</button>
         </div>
         <div id="rsvp-status" class="status-msg" role="status" aria-live="polite"></div>
       </form>
     </section>
 
-    <!-- DEIXE UMA MENSAGEM (COM MENSAGEM FIXADA) -->
     <section id="manual-mensagem" class="card-arco">
       <div class="monograma">K &amp; J</div>
       <h2 class="section-title" style="font-size: 1.95rem;">Deixe uma Mensagem</h2>
@@ -594,7 +582,7 @@
       <form id="form-mensagem">
         <div class="form-group">
           <label for="msg-nome">Nome completo *</label>
-          <input id="msg-nome" type="text" required placeholder="Ex: Maria Clara Souza" />
+          <input id="msg-nome" type="text" required maxlength="120" placeholder="Ex: Maria Clara Souza" />
         </div>
 
         <div class="form-group">
@@ -604,11 +592,11 @@
 
         <div class="form-group">
           <label for="msg-texto">Mensagem para os noivos *</label>
-          <textarea id="msg-texto" rows="4" required placeholder="Escreva sua mensagem de carinho..."></textarea>
+          <textarea id="msg-texto" rows="4" required maxlength="1000" placeholder="Escreva sua mensagem de carinho..."></textarea>
         </div>
 
         <div style="text-align:center;">
-          <button type="submit" class="btn">Enviar mensagem</button>
+          <button id="btn-msg" type="submit" class="btn">Enviar mensagem</button>
         </div>
         <div id="msg-status" class="status-msg" role="status" aria-live="polite"></div>
       </form>
@@ -622,22 +610,6 @@
   </footer>
 
   <script>
-    // ==============================
-    // 1. CONFIGURAÇÃO SUPABASE
-    // ==============================
-    const SUPABASE_URL = 'SUA_SUPABASE_URL';
-    const SUPABASE_ANON_KEY = 'SUA_SUPABASE_ANON_KEY';
-
-    const supabaseClient =
-      window.supabase &&
-      SUPABASE_URL.startsWith('http') &&
-      SUPABASE_ANON_KEY !== 'SUA_SUPABASE_ANON_KEY'
-        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-        : null;
-
-    // ==============================
-    // 2. CONTAGEM REGRESSIVA (28/08/2027 16:00)
-    // ==============================
     const targetDate = new Date('2027-08-28T16:00:00-03:00').getTime();
     function updateCountdown() {
       const now = Date.now();
@@ -655,9 +627,6 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // ==============================
-    // 3. MÁSCARA DE TELEFONE
-    // ==============================
     function applyPhoneMask(input) {
       input.addEventListener('input', () => {
         let v = input.value.replace(/\D/g, '').slice(0, 11);
@@ -670,9 +639,6 @@
     applyPhoneMask(document.getElementById('rsvp-telefone'));
     applyPhoneMask(document.getElementById('msg-telefone'));
 
-    // ==============================
-    // 4. CAMPOS DINÂMICOS DE ACOMPANHANTES
-    // ==============================
     const selVai = document.getElementById('rsvp-vai-acomp');
     const wrapQtd = document.getElementById('qtd-acomp-wrap');
     const inputQtd = document.getElementById('rsvp-qtd-acomp');
@@ -695,7 +661,7 @@
         div.style.marginBottom = i === qtd ? '0' : '0.75rem';
         div.innerHTML = `
           <label for="acomp-nome-${i}">Nome completo do acompanhante ${i} *</label>
-          <input id="acomp-nome-${i}" class="acomp-nome-input" type="text" required placeholder="Nome completo" />
+          <input id="acomp-nome-${i}" class="acomp-nome-input" type="text" required maxlength="120" placeholder="Nome completo" />
         `;
         containerNomes.appendChild(div);
       }
@@ -703,16 +669,14 @@
     selVai.addEventListener('change', renderCompanionInputs);
     inputQtd.addEventListener('input', renderCompanionInputs);
 
-    // ==============================
-    // 5. ENVIO RSVP
-    // ==============================
-    const formRsvp = document.getElementById('form-rsvp');
-    const statusRsvp = document.getElementById('rsvp-status');
-
     function setStatus(el, msg, type) {
       el.textContent = msg;
       el.className = `status-msg ${type}`;
     }
+
+    const formRsvp = document.getElementById('form-rsvp');
+    const statusRsvp = document.getElementById('rsvp-status');
+    const btnRsvp = document.getElementById('btn-rsvp');
 
     formRsvp.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -729,28 +693,32 @@
         mensagem: document.getElementById('rsvp-msg').value.trim() || null
       };
 
-      if (supabaseClient) {
-        const { error } = await supabaseClient.from('rsvps').insert([payload]);
-        if (error) {
-          setStatus(statusRsvp, 'Não foi possível enviar sua confirmação agora. Tente novamente em instantes.', 'err');
-          return;
-        }
-      } else {
-        const lista = JSON.parse(localStorage.getItem('kj_rsvps_privado') || '[]');
-        lista.push({ ...payload, created_at: new Date().toISOString() });
-        localStorage.setItem('kj_rsvps_privado', JSON.stringify(lista));
-      }
+      const textoOriginal = btnRsvp.textContent;
+      btnRsvp.disabled = true;
+      btnRsvp.textContent = 'Enviando...';
 
-      formRsvp.reset();
-      renderCompanionInputs();
-      setStatus(statusRsvp, 'Presença confirmada com sucesso!', 'ok');
+      try {
+        const resp = await fetch('/api/rsvp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!resp.ok) throw new Error('Falha no envio');
+
+        formRsvp.reset();
+        renderCompanionInputs();
+        setStatus(statusRsvp, 'Presença confirmada com sucesso!', 'ok');
+      } catch (err) {
+        setStatus(statusRsvp, 'Não foi possível enviar sua confirmação agora. Tente novamente em instantes.', 'err');
+      } finally {
+        btnRsvp.disabled = false;
+        btnRsvp.textContent = textoOriginal;
+      }
     });
 
-    // ==============================
-    // 6. ENVIO MENSAGEM
-    // ==============================
     const formMsg = document.getElementById('form-mensagem');
     const statusMsg = document.getElementById('msg-status');
+    const btnMsg = document.getElementById('btn-msg');
 
     formMsg.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -760,20 +728,26 @@
         mensagem: document.getElementById('msg-texto').value.trim()
       };
 
-      if (supabaseClient) {
-        const { error } = await supabaseClient.from('mensagens_noivos').insert([payload]);
-        if (error) {
-          setStatus(statusMsg, 'Não foi possível enviar sua mensagem agora. Tente novamente em instantes.', 'err');
-          return;
-        }
-      } else {
-        const lista = JSON.parse(localStorage.getItem('kj_mensagens_privado') || '[]');
-        lista.push({ ...payload, created_at: new Date().toISOString() });
-        localStorage.setItem('kj_mensagens_privado', JSON.stringify(lista));
-      }
+      const textoOriginal = btnMsg.textContent;
+      btnMsg.disabled = true;
+      btnMsg.textContent = 'Enviando...';
 
-      formMsg.reset();
-      setStatus(statusMsg, 'Mensagem enviada com carinho para Karina & Jardel!', 'ok');
+      try {
+        const resp = await fetch('/api/mensagem', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!resp.ok) throw new Error('Falha no envio');
+
+        formMsg.reset();
+        setStatus(statusMsg, 'Mensagem enviada com carinho para Karina & Jardel!', 'ok');
+      } catch (err) {
+        setStatus(statusMsg, 'Não foi possível enviar sua mensagem agora. Tente novamente em instantes.', 'err');
+      } finally {
+        btnMsg.disabled = false;
+        btnMsg.textContent = textoOriginal;
+      }
     });
   </script>
 </body>

@@ -1,0 +1,38 @@
+export default async function handler(req, res) {
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Método não permitido.' });
+  }
+
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_PUBLISHABLE_KEY;
+
+  if (!supabaseUrl || !supabaseKey) {
+    return res.status(500).json({ error: 'Configuração do servidor ausente.' });
+  }
+
+  const { nome, telefone, mensagem } = req.body || {};
+  if (!nome || !mensagem) {
+    return res.status(400).json({ error: 'Nome e mensagem são obrigatórios.' });
+  }
+
+  const r = await fetch(`${supabaseUrl}/rest/v1/mensagens_noivos`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: supabaseKey,
+      Authorization: `Bearer ${supabaseKey}`,
+      Prefer: 'return=minimal'
+    },
+    body: JSON.stringify({
+      nome: String(nome).trim().slice(0, 120),
+      telefone: telefone ? String(telefone).trim().slice(0, 20) : null,
+      mensagem: String(mensagem).trim().slice(0, 1000)
+    })
+  });
+
+  if (!r.ok) {
+    return res.status(500).json({ error: 'Erro ao salvar mensagem.' });
+  }
+
+  return res.status(201).json({ ok: true });
+}
