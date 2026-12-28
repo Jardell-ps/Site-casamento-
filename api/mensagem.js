@@ -31,8 +31,7 @@ export default async function handler(req, res) {
   });
 
   if (!r.ok) {
-    return res.status(500).json({ error: 'Erro ao salvar mensagem.' });
+    const detalhe = await r.text();
+    console.error('Supabase erro:', r.status, detalhe);
+    return res.status(500).json({ error: 'Erro ao salvar mensagem.', status: r.status, detalhe });
   }
-
-  return res.status(201).json({ ok: true });
-}
