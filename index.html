@@ -7,396 +7,79 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg-cream: #f8f5ef;
-      --card-bg: #fffdf9;
-      --olive: #68734d;
-      --olive-light: #8d9773;
-      --olive-soft: #e6ebdc;
-      --text-main: #3e4237;
-      --text-muted: #6c7063;
-      --border: #c5cbb5;
-      --danger: #9e4747;
-      --success: #4a6b4e;
+      --bg-cream: #f8f5ef; --card-bg: #fffdf9; --olive: #68734d; --olive-light: #8d9773;
+      --olive-soft: #e6ebdc; --text-main: #3e4237; --text-muted: #6c7063; --border: #c5cbb5;
+      --danger: #9e4747; --success: #4a6b4e;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
-      font-family: 'Montserrat', sans-serif;
-      color: var(--text-main);
-      background-color: var(--bg-cream);
-      background-image:
-        radial-gradient(circle at 12% 18%, rgba(141, 151, 115, 0.14) 0, transparent 22%),
-        radial-gradient(circle at 88% 30%, rgba(141, 151, 115, 0.12) 0, transparent 24%),
-        radial-gradient(circle at 18% 78%, rgba(141, 151, 115, 0.12) 0, transparent 22%),
-        radial-gradient(circle at 85% 85%, rgba(141, 151, 115, 0.14) 0, transparent 24%);
+      font-family: 'Montserrat', sans-serif; color: var(--text-main); background: var(--bg-cream);
       line-height: 1.65;
     }
-
-    h1, h2, h3, .serif {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-weight: 500;
-      color: var(--olive);
-    }
-
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; color: var(--olive); }
     nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(248, 245, 239, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(104, 115, 77, 0.18);
-      padding: 0.75rem 1rem;
+      position: sticky; top: 0; z-index: 100; background: rgba(248, 245, 239, 0.94);
+      border-bottom: 1px solid rgba(104, 115, 77, 0.18); padding: 0.75rem 1rem;
     }
-    nav ul {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.9rem 1.4rem;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-    nav a {
-      text-decoration: none;
-      font-size: 0.76rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--olive);
-      font-weight: 500;
-      transition: opacity 0.2s;
-    }
-    nav a:hover { opacity: 0.65; }
-
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem 4rem;
-    }
-
+    nav ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem 1.4rem; }
+    nav a { text-decoration: none; font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--olive); font-weight: 500; }
+    .container { max-width: 980px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
     .card-arco {
-      background: var(--card-bg);
-      border: 1.2px solid var(--border);
-      border-radius: 220px 220px 18px 18px;
-      padding: 3.5rem 2rem 2.5rem;
-      margin: 0 auto 2.5rem;
-      text-align: center;
-      box-shadow: 0 12px 32px rgba(62, 66, 55, 0.05);
-      max-width: 720px;
+      background: var(--card-bg); border: 1.2px solid var(--border); border-radius: 220px 220px 18px 18px;
+      padding: 3.2rem 2rem 2.4rem; margin: 0 auto 2.2rem; text-align: center; max-width: 720px;
     }
-
-    .card-arco.compact {
-      border-radius: 160px 160px 16px 16px;
-      padding: 2.8rem 1.5rem 2rem;
-      margin-bottom: 0;
-      height: 100%;
-    }
-
-    .monograma {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.3rem;
-      letter-spacing: 0.08em;
-      color: var(--olive);
-      line-height: 1;
-      margin-bottom: 0.8rem;
-    }
-
-    .hero-title {
-      font-size: clamp(2.6rem, 6vw, 4rem);
-      letter-spacing: 0.06em;
-      margin-bottom: 0.5rem;
-    }
-
-    .hero-date {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      color: var(--olive);
-      margin-bottom: 1.2rem;
-    }
-
-    .versiculo {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.2rem;
-      color: var(--text-muted);
-      max-width: 520px;
-      margin: 0 auto 1.8rem;
-    }
-
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.75rem;
-      max-width: 480px;
-      margin: 0 auto;
-    }
-    .count-box {
-      background: var(--bg-cream);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.8rem 0.4rem;
-    }
-    .count-num {
-      display: block;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--olive);
-      line-height: 1.1;
-    }
-    .count-label {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--text-muted);
-    }
-
-    .section-title {
-      font-size: 2.2rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 0.4rem;
-    }
-    .section-sub {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 1.2rem;
-    }
-
-    .church-photo-wrap {
-      margin: 0.8rem auto 1.2rem;
-      max-width: 340px;
-      border-radius: 120px 120px 12px 12px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 8px 22px rgba(62, 66, 55, 0.08);
-    }
-    .church-photo-wrap img {
-      width: 100%;
-      height: 290px;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
-
-    .pinned-message {
-      background: var(--olive-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.2rem 1.4rem;
-      margin: 0 auto 1.6rem;
-      max-width: 540px;
-      text-align: center;
-      color: var(--text-main);
-    }
-    .pinned-badge {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--olive);
-      margin-bottom: 0.4rem;
-    }
-    .pinned-message p {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.18rem;
-      color: var(--olive);
-      line-height: 1.5;
-    }
-
-    .calendar-wrap {
-      max-width: 340px;
-      margin: 1.4rem auto 1.5rem;
-    }
-    .calendar-month {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
-      letter-spacing: 0.14em;
-      color: var(--olive);
-      margin-bottom: 0.8rem;
-      text-transform: uppercase;
-    }
-    .calendar-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 0.35rem;
-      font-size: 0.86rem;
-      color: var(--olive);
-    }
-    .cal-head {
-      font-weight: 600;
-      font-size: 0.78rem;
-      padding-bottom: 0.35rem;
-    }
-    .cal-day {
-      height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-    }
-    .cal-day.active {
-      background: var(--olive-light);
-      color: #fff;
-      font-weight: 700;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-      margin-bottom: 2.5rem;
-    }
-    @media (max-width: 720px) {
-      .grid-2 { grid-template-columns: 1fr; }
-      .card-arco { padding: 2.8rem 1.25rem 2rem; border-radius: 140px 140px 14px 14px; }
-    }
-
-    .palette {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      margin: 1.2rem 0 0.8rem;
-    }
-    .swatch {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid rgba(0, 0, 0, 0.15);
-    }
-
-    .tip-item {
-      margin: 1.1rem auto;
-      max-width: 380px;
-      font-size: 0.92rem;
-      color: var(--olive);
-    }
-    .tip-item strong { display: block; font-size: 0.95rem; margin-bottom: 0.15rem; }
-
-    .btn {
-      display: inline-block;
-      margin-top: 1rem;
-      padding: 0.8rem 1.6rem;
-      border: 1px solid var(--olive);
-      border-radius: 999px;
-      background: var(--olive);
-      color: #fff;
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      font-weight: 500;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background 0.2s, opacity 0.2s;
-    }
-    .btn:hover { opacity: 0.88; }
+    .card-arco.compact { border-radius: 160px 160px 16px 16px; padding: 2.5rem 1.5rem 2rem; height: 100%; }
+    .monograma { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--olive); margin-bottom: 0.6rem; }
+    .hero-title { font-size: clamp(2.5rem, 6vw, 3.8rem); margin-bottom: 0.4rem; }
+    .hero-date { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; letter-spacing: 0.18em; color: var(--olive); margin-bottom: 1rem; }
+    .versiculo { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.18rem; color: var(--text-muted); max-width: 520px; margin: 0 auto 1.6rem; }
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; max-width: 480px; margin: 0 auto; }
+    .count-box { background: var(--bg-cream); border: 1px solid var(--border); border-radius: 12px; padding: 0.75rem 0.4rem; }
+    .count-num { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 700; color: var(--olive); }
+    .count-label { font-size: 0.68rem; text-transform: uppercase; color: var(--text-muted); }
+    .section-title { font-size: 2.1rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.35rem; }
+    .section-sub { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.2rem; }
+    .photo-wrap { margin: 0.8rem auto 1.1rem; max-width: 340px; border-radius: 120px 120px 12px 12px; overflow: hidden; border: 1px solid var(--border); }
+    .photo-wrap img { width: 100%; height: 260px; object-fit: cover; display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-bottom: 2.2rem; }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } .card-arco { border-radius: 140px 140px 14px 14px; } }
+    .btn { display: inline-block; margin-top: 0.9rem; padding: 0.78rem 1.55rem; border: 1px solid var(--olive); border-radius: 999px; background: var(--olive); color: #fff; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-outline {
-      background: transparent;
-      color: var(--olive);
-    }
-    .btn-outline:hover { background: var(--olive-soft); }
-
-    form {
-      text-align: left;
-      max-width: 540px;
-      margin: 0 auto;
-    }
-    .form-group { margin-bottom: 1.15rem; }
-    label {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--olive);
-      margin-bottom: 0.35rem;
-    }
-    input[type="text"],
-    input[type="tel"],
-    input[type="number"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 0.72rem 0.9rem;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #fff;
-      font-family: inherit;
-      font-size: 0.92rem;
-      color: var(--text-main);
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--olive); }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 0.9rem;
-    }
+    .btn-outline { background: transparent; color: var(--olive); }
+    form { text-align: left; max-width: 540px; margin: 0 auto; }
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--olive); margin-bottom: 0.3rem; }
+    input, select, textarea { width: 100%; padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-radius: 10px; background: #fff; font-family: inherit; font-size: 0.92rem; }
+    .row-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0.9rem; }
     @media (max-width: 520px) { .row-2 { grid-template-columns: 1fr; } }
-
-    .companion-box {
-      background: var(--bg-cream);
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 0.9rem;
-      margin-top: 0.6rem;
-    }
-
-    .status-msg {
-      margin-top: 1rem;
-      padding: 0.75rem 1rem;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      display: none;
-      text-align: center;
-    }
+    .companion-box { background: var(--bg-cream); border: 1px dashed var(--border); border-radius: 10px; padding: 0.9rem; margin-top: 0.5rem; }
+    .status-msg { margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 10px; font-size: 0.86rem; display: none; text-align: center; }
     .status-msg.ok { display: block; background: #e8f1e8; color: var(--success); border: 1px solid #b9d4bb; }
     .status-msg.err { display: block; background: #f8e9e9; color: var(--danger); border: 1px solid #e0b9b9; }
-
-    footer {
-      text-align: center;
-      padding: 2rem 1rem 3rem;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
+    footer { text-align: center; padding: 2rem 1rem 3rem; font-size: 0.8rem; color: var(--text-muted); }
   </style>
 </head>
 <body>
-
   <nav>
     <ul>
       <li><a href="#inicio">Início</a></li>
-      <li><a href="#nosso-dia">Nosso Dia</a></li>
       <li><a href="#local">Cerimônia &amp; Festa</a></li>
-      <li><a href="#manual">Manual</a></li>
       <li><a href="#rsvp">Presença</a></li>
-      <li><a href="#manual-mensagem">Mensagem</a></li>
+      <li><a href="#mensagem">Mensagem</a></li>
     </ul>
   </nav>
 
   <main class="container">
-
     <section id="inicio" class="card-arco">
       <div class="monograma">K &amp; J</div>
       <h1 class="hero-title">Karina &amp; Jardel</h1>
       <p class="hero-date">28 . 08 . 2027</p>
-      <p class="versiculo">
-        “Para que todos vejam, e saibam... que a mão do Senhor fez isto.”
-        <br /><small>(Isaías 41:20)</small>
-      </p>
-
-      <div class="countdown" aria-label="Contagem regressiva">
+      <p class="versiculo">“Para que todos vejam, e saibam... que a mão do Senhor fez isto.”<br /><small>(Isaías 41:20)</small></p>
+      <div class="countdown">
         <div class="count-box"><span id="cd-dias" class="count-num">000</span><span class="count-label">Dias</span></div>
         <div class="count-box"><span id="cd-horas" class="count-num">00</span><span class="count-label">Horas</span></div>
         <div class="count-box"><span id="cd-min" class="count-num">00</span><span class="count-label">Min</span></div>
@@ -404,138 +87,35 @@
       </div>
     </section>
 
-    <section id="nosso-dia" class="card-arco">
-      <div class="monograma">K &amp; J</div>
-      <h2 class="section-title">Nosso Dia</h2>
-
-      <div class="calendar-wrap">
-        <div class="calendar-month">Agosto 2027</div>
-        <div class="calendar-grid">
-          <div class="cal-head">D</div><div class="cal-head">S</div><div class="cal-head">T</div>
-          <div class="cal-head">Q</div><div class="cal-head">Q</div><div class="cal-head">S</div><div class="cal-head">S</div>
-
-          <div class="cal-day">1</div><div class="cal-day">2</div><div class="cal-day">3</div>
-          <div class="cal-day">4</div><div class="cal-day">5</div><div class="cal-day">6</div><div class="cal-day">7</div>
-          <div class="cal-day">8</div><div class="cal-day">9</div><div class="cal-day">10</div>
-          <div class="cal-day">11</div><div class="cal-day">12</div><div class="cal-day">13</div><div class="cal-day">14</div>
-          <div class="cal-day">15</div><div class="cal-day">16</div><div class="cal-day">17</div>
-          <div class="cal-day">18</div><div class="cal-day">19</div><div class="cal-day">20</div><div class="cal-day">21</div>
-          <div class="cal-day">22</div><div class="cal-day">23</div><div class="cal-day">24</div>
-          <div class="cal-day">25</div><div class="cal-day">26</div><div class="cal-day">27</div><div class="cal-day active">28</div>
-          <div class="cal-day">29</div><div class="cal-day">30</div><div class="cal-day">31</div>
-        </div>
-      </div>
-
-      <p class="serif" style="font-size: 1.25rem; color: var(--olive);">
-        Local: Paróquia Santo Antônio<br />
-        Mantena – MG
-      </p>
-    </section>
-
     <section id="local" class="grid-2">
       <div class="card-arco compact">
-        <h2 class="section-title" style="font-size: 1.75rem;">Cerimônia</h2>
+        <h2 class="section-title" style="font-size:1.75rem;">Cerimônia</h2>
         <p class="section-sub">28 de agosto de 2027 • 16h00</p>
-
-        <div class="church-photo-wrap">
-          <img src="igreja.jpg" alt="Fachada da Paróquia Santo Antônio em Mantena - MG" />
-        </div>
-
-        <p style="font-size: 0.92rem; margin-bottom: 0.8rem;">
-          <strong>Paróquia Santo Antônio</strong><br />
-          Centro, Mantena – MG
-        </p>
-        <a class="btn btn-outline" target="_blank" rel="noopener"
-           href="https://www.google.com/maps/search/?api=1&query=Par%C3%B3quia+Santo+Ant%C3%B4nio+Mantena+MG">
-          Ver no Mapa
-        </a>
+        <div class="photo-wrap"><img src="igreja.jpg" alt="Paróquia Santo Antônio em Mantena - MG" /></div>
+        <p><strong>Paróquia Santo Antônio</strong><br />Centro, Mantena – MG</p>
+        <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Par%C3%B3quia+Santo+Ant%C3%B4nio+Mantena+MG">Ver no Mapa</a>
       </div>
-
       <div class="card-arco compact">
-        <h2 class="section-title" style="font-size: 1.75rem;">Recepção</h2>
+        <h2 class="section-title" style="font-size:1.75rem;">Recepção</h2>
         <p class="section-sub">Logo após a cerimônia</p>
-
-        <div class="church-photo-wrap">
-          <img src="local.jpeg" alt="Recepção do casamento de Karina e Jardel em Mantena - MG" />
-        </div>
-
-        <p style="font-size: 0.92rem; margin-bottom: 0.8rem;">
-          <strong>Local em definição</strong><br />
-          Endereço provisório: Paróquia Santo Antônio, Mantena – MG
-        </p>
-        <a class="btn btn-outline" target="_blank" rel="noopener"
-           href="https://www.google.com/maps/search/?api=1&query=Par%C3%B3quia+Santo+Ant%C3%B4nio+Mantena+MG">
-          Ver no Mapa
-        </a>
-      </div>
-    </section>
-
-    <section id="manual" class="grid-2">
-      <div class="card-arco compact">
-        <div class="monograma">K &amp; J</div>
-        <h2 class="section-title" style="font-size: 1.85rem;">Madrinhas</h2>
-        <p style="font-size: 0.92rem; color: var(--olive); margin-top: 0.6rem;">
-          Para o nosso dia, escolha um vestido longo, na cor de sua preferência! Queremos uma celebração alegre e colorida, então fique à vontade para escolher a tonalidade que mais combine com você. Pedimos apenas que evite branco e cores muito escuras, como o preto.
-        </p>
-        <div class="palette" aria-label="Sugestão de cores alegres">
-          <span class="swatch" style="background:#6f7d58;" title="Verde oliva"></span>
-          <span class="swatch" style="background:#d98a5f;" title="Terracota"></span>
-          <span class="swatch" style="background:#b04263;" title="Fúcsia"></span>
-          <span class="swatch" style="background:#b59ec7;" title="Lavanda"></span>
-          <span class="swatch" style="background:#ebd37a;" title="Amarelo suave"></span>
-          <span class="swatch" style="background:#8cb4d8;" title="Azul serenity"></span>
-          <span class="swatch" style="background:#cf99a3;" title="Rosa antigo"></span>
-        </div>
-      </div>
-
-      <div class="card-arco compact">
-        <div class="monograma">K &amp; J</div>
-        <h2 class="section-title" style="font-size: 1.85rem;">Padrinhos</h2>
-        <p style="font-size: 0.92rem; color: var(--olive); margin-top: 0.6rem;">
-          Sugerimos para o nosso dia um terno preto, camisa social branca e gravata preta.
-        </p>
-        <div class="palette" aria-label="Paleta padrinhos">
-          <span class="swatch" style="background:#1a1a1a; width:38px; height:38px;" title="Terno e gravata pretos"></span>
-          <span class="swatch" style="background:#ffffff; width:38px; height:38px; border:1.5px dashed #333;" title="Camisa branca"></span>
-        </div>
-      </div>
-    </section>
-
-    <section class="card-arco">
-      <div class="monograma">K &amp; J</div>
-      <h2 class="section-title" style="font-size: 1.95rem;">Para o Grande Dia</h2>
-      <div class="tip-item">
-        <strong>Antecedência</strong>
-        Pedimos que cheguem com 30 minutos de antecedência, ou seja, às 15h30.
-      </div>
-      <div class="tip-item">
-        <strong>Registre cada momento</strong>
-        Tirem muitas fotos e compartilhem conosco!
-      </div>
-      <div class="tip-item">
-        <strong>Aproveitem</strong>
-        E o mais importante: divirtam-se muito!
+        <div class="photo-wrap"><img src="local.jpeg" alt="Recepção em Mantena - MG" /></div>
+        <p><strong>Local em definição</strong><br />Endereço provisório: Paróquia Santo Antônio, Mantena – MG</p>
+        <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Par%C3%B3quia+Santo+Ant%C3%B4nio+Mantena+MG">Ver no Mapa</a>
       </div>
     </section>
 
     <section id="rsvp" class="card-arco">
       <div class="monograma">K &amp; J</div>
-      <h2 class="section-title" style="font-size: 1.95rem;">Confirmação de Presença</h2>
-      <p class="section-sub">
-        Preencha seus dados abaixo para confirmar sua presença.
-      </p>
-
+      <h2 class="section-title">Confirmação de Presença</h2>
       <form id="form-rsvp">
         <div class="form-group">
           <label for="rsvp-nome">Nome completo *</label>
-          <input id="rsvp-nome" type="text" required maxlength="120" placeholder="Ex: Maria Clara Souza" />
+          <input id="rsvp-nome" type="text" required maxlength="120" />
         </div>
-
         <div class="form-group">
           <label for="rsvp-telefone">Telefone / WhatsApp *</label>
-          <input id="rsvp-telefone" type="tel" required placeholder="(33) 99999-9999" maxlength="15" />
+          <input id="rsvp-telefone" type="tel" required maxlength="15" placeholder="(33) 99999-9999" />
         </div>
-
         <div class="form-group row-2">
           <div>
             <label for="rsvp-vai-acomp">Vai levar acompanhante(s)?</label>
@@ -545,63 +125,40 @@
             </select>
           </div>
           <div id="qtd-acomp-wrap" style="display:none;">
-            <label for="rsvp-qtd-acomp">Quantos acompanhantes?</label>
+            <label for="rsvp-qtd-acomp">Quantidade</label>
             <input id="rsvp-qtd-acomp" type="number" min="1" max="10" value="1" />
           </div>
         </div>
-
         <div id="acomp-nomes-container" style="display:none;" class="companion-box"></div>
-
-        <div class="form-group" style="margin-top: 1.15rem;">
-          <label for="rsvp-msg">Mensagem para os noivos (opcional)</label>
-          <textarea id="rsvp-msg" rows="3" maxlength="1000" placeholder="Deixe uma palavra de carinho para Karina &amp; Jardel..."></textarea>
+        <div class="form-group">
+          <label for="rsvp-msg">Mensagem (opcional)</label>
+          <textarea id="rsvp-msg" rows="3" maxlength="1000"></textarea>
         </div>
-
-        <div style="text-align:center;">
-          <button id="btn-rsvp" type="submit" class="btn">Confirmar presença</button>
-        </div>
-        <div id="rsvp-status" class="status-msg" role="status" aria-live="polite"></div>
+        <div style="text-align:center;"><button id="btn-rsvp" type="submit" class="btn">Confirmar presença</button></div>
+        <div id="rsvp-status" class="status-msg" role="status"></div>
       </form>
     </section>
 
-    <section id="manual-mensagem" class="card-arco">
+    <section id="mensagem" class="card-arco">
       <div class="monograma">K &amp; J</div>
-      <h2 class="section-title" style="font-size: 1.95rem;">Deixe uma Mensagem</h2>
-
-      <div class="pinned-message" aria-label="Mensagem fixada dos noivos">
-        <span class="pinned-badge">📌 Mensagem fixada</span>
-        <p>
-          “Para que todos vejam, e saibam... que a mão do Senhor fez isto.” — Isaías 41:20
-          <br />
-          <small style="font-family: 'Montserrat', sans-serif; font-style: normal; font-size: 0.85rem; color: var(--text-muted);">
-            Se quiser nos deixar uma palavra de carinho ou bênção para esta nova etapa, escreva abaixo.
-          </small>
-        </p>
-      </div>
-
+      <h2 class="section-title">Deixe uma Mensagem</h2>
       <form id="form-mensagem">
         <div class="form-group">
           <label for="msg-nome">Nome completo *</label>
-          <input id="msg-nome" type="text" required maxlength="120" placeholder="Ex: Maria Clara Souza" />
+          <input id="msg-nome" type="text" required maxlength="120" />
         </div>
-
         <div class="form-group">
           <label for="msg-telefone">Telefone / WhatsApp (opcional)</label>
-          <input id="msg-telefone" type="tel" placeholder="(33) 99999-9999" maxlength="15" />
+          <input id="msg-telefone" type="tel" maxlength="15" placeholder="(33) 99999-9999" />
         </div>
-
         <div class="form-group">
-          <label for="msg-texto">Mensagem para os noivos *</label>
-          <textarea id="msg-texto" rows="4" required maxlength="1000" placeholder="Escreva sua mensagem de carinho..."></textarea>
+          <label for="msg-texto">Mensagem *</label>
+          <textarea id="msg-texto" rows="4" required maxlength="1000"></textarea>
         </div>
-
-        <div style="text-align:center;">
-          <button id="btn-msg" type="submit" class="btn">Enviar mensagem</button>
-        </div>
-        <div id="msg-status" class="status-msg" role="status" aria-live="polite"></div>
+        <div style="text-align:center;"><button id="btn-msg" type="submit" class="btn">Enviar mensagem</button></div>
+        <div id="msg-status" class="status-msg" role="status"></div>
       </form>
     </section>
-
   </main>
 
   <footer>
@@ -610,19 +167,19 @@
   </footer>
 
   <script>
+    const SUPABASE_URL = 'https://hpjhiozgdshgaxszznxc.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_ukH9YqD5SdBTPXtG3xbc8A_lkwJIW0M';
+    const sb = (window.supabase && SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY !== 'SUA_SUPABASE_ANON_KEY')
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
     const targetDate = new Date('2027-08-28T16:00:00-03:00').getTime();
     function updateCountdown() {
-      const now = Date.now();
-      const diff = Math.max(0, targetDate - now);
-      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const min = Math.floor((diff / (1000 * 60)) % 60);
-      const seg = Math.floor((diff / 1000) % 60);
-
-      document.getElementById('cd-dias').textContent = String(dias).padStart(3, '0');
-      document.getElementById('cd-horas').textContent = String(horas).padStart(2, '0');
-      document.getElementById('cd-min').textContent = String(min).padStart(2, '0');
-      document.getElementById('cd-seg').textContent = String(seg).padStart(2, '0');
+      const diff = Math.max(0, targetDate - Date.now());
+      document.getElementById('cd-dias').textContent = String(Math.floor(diff / 86400000)).padStart(3, '0');
+      document.getElementById('cd-horas').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cd-min').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-seg').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
@@ -644,109 +201,78 @@
     const inputQtd = document.getElementById('rsvp-qtd-acomp');
     const containerNomes = document.getElementById('acomp-nomes-container');
 
-    function renderCompanionInputs() {
+    function renderCompanions() {
       const show = selVai.value === 'sim';
       wrapQtd.style.display = show ? 'block' : 'none';
       containerNomes.style.display = show ? 'block' : 'none';
-      if (!show) {
-        containerNomes.innerHTML = '';
-        return;
-      }
+      containerNomes.innerHTML = '';
+      if (!show) return;
       const qtd = Math.min(10, Math.max(1, parseInt(inputQtd.value, 10) || 1));
       inputQtd.value = qtd;
-      containerNomes.innerHTML = '';
       for (let i = 1; i <= qtd; i++) {
-        const div = document.createElement('div');
-        div.className = 'form-group';
-        div.style.marginBottom = i === qtd ? '0' : '0.75rem';
-        div.innerHTML = `
-          <label for="acomp-nome-${i}">Nome completo do acompanhante ${i} *</label>
-          <input id="acomp-nome-${i}" class="acomp-nome-input" type="text" required maxlength="120" placeholder="Nome completo" />
-        `;
-        containerNomes.appendChild(div);
+        containerNomes.insertAdjacentHTML('beforeend', `
+          <div class="form-group">
+            <label for="acomp-${i}">Acompanhante ${i} *</label>
+            <input id="acomp-${i}" class="acomp-nome" type="text" required maxlength="120" />
+          </div>
+        `);
       }
     }
-    selVai.addEventListener('change', renderCompanionInputs);
-    inputQtd.addEventListener('input', renderCompanionInputs);
+    selVai.addEventListener('change', renderCompanions);
+    inputQtd.addEventListener('input', renderCompanions);
 
     function setStatus(el, msg, type) {
       el.textContent = msg;
       el.className = `status-msg ${type}`;
     }
 
-    const formRsvp = document.getElementById('form-rsvp');
-    const statusRsvp = document.getElementById('rsvp-status');
-    const btnRsvp = document.getElementById('btn-rsvp');
-
-    formRsvp.addEventListener('submit', async (e) => {
+    document.getElementById('form-rsvp').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const btn = document.getElementById('btn-rsvp');
+      const status = document.getElementById('rsvp-status');
+      btn.disabled = true;
       const vaiAcomp = selVai.value === 'sim';
-      const acompanhantes = vaiAcomp
-        ? Array.from(document.querySelectorAll('.acomp-nome-input')).map((i) => i.value.trim()).filter(Boolean)
-        : [];
-
       const payload = {
         nome: document.getElementById('rsvp-nome').value.trim(),
         telefone: document.getElementById('rsvp-telefone').value.trim(),
         vai_acompanhante: vaiAcomp,
-        acompanhantes,
+        acompanhantes: vaiAcomp ? Array.from(document.querySelectorAll('.acomp-nome')).map(i => i.value.trim()).filter(Boolean) : [],
         mensagem: document.getElementById('rsvp-msg').value.trim() || null
       };
-
-      const textoOriginal = btnRsvp.textContent;
-      btnRsvp.disabled = true;
-      btnRsvp.textContent = 'Enviando...';
-
       try {
-        const resp = await fetch('/api/rsvp', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (!resp.ok) throw new Error('Falha no envio');
-
-        formRsvp.reset();
-        renderCompanionInputs();
-        setStatus(statusRsvp, 'Presença confirmada com sucesso!', 'ok');
+        if (!sb) throw new Error('Supabase não configurado');
+        const { error } = await sb.from('rsvps').insert([payload]);
+        if (error) throw error;
+        e.target.reset();
+        renderCompanions();
+        setStatus(status, 'Presença confirmada com sucesso!', 'ok');
       } catch (err) {
-        setStatus(statusRsvp, 'Não foi possível enviar sua confirmação agora. Tente novamente em instantes.', 'err');
+        setStatus(status, `Erro ao enviar: ${err.message || 'tente novamente.'}`, 'err');
       } finally {
-        btnRsvp.disabled = false;
-        btnRsvp.textContent = textoOriginal;
+        btn.disabled = false;
       }
     });
 
-    const formMsg = document.getElementById('form-mensagem');
-    const statusMsg = document.getElementById('msg-status');
-    const btnMsg = document.getElementById('btn-msg');
-
-    formMsg.addEventListener('submit', async (e) => {
+    document.getElementById('form-mensagem').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const btn = document.getElementById('btn-msg');
+      const status = document.getElementById('msg-status');
+      btn.disabled = true;
       const payload = {
         nome: document.getElementById('msg-nome').value.trim(),
         telefone: document.getElementById('msg-telefone').value.trim() || null,
         mensagem: document.getElementById('msg-texto').value.trim()
       };
-
-      const textoOriginal = btnMsg.textContent;
-      btnMsg.disabled = true;
-      btnMsg.textContent = 'Enviando...';
-
       try {
-        const resp = await fetch('/api/mensagem', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (!resp.ok) throw new Error('Falha no envio');
-
-        formMsg.reset();
-        setStatus(statusMsg, 'Mensagem enviada com carinho para Karina & Jardel!', 'ok');
+        if (!sb) throw new Error('Supabase não configurado');
+        const { error } = await sb.from('mensagens_noivos').insert([payload]);
+        if (error) throw error;
+        e.target.reset();
+        setStatus(status, 'Mensagem enviada com carinho!', 'ok');
       } catch (err) {
-        setStatus(statusMsg, 'Não foi possível enviar sua mensagem agora. Tente novamente em instantes.', 'err');
+        setStatus(status, `Erro ao enviar: ${err.message || 'tente novamente.'}`, 'err');
       } finally {
-        btnMsg.disabled = false;
-        btnMsg.textContent = textoOriginal;
+        btn.disabled = false;
       }
     });
   </script>

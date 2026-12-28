@@ -35,3 +35,5 @@ export default async function handler(req, res) {
     console.error('Supabase erro:', r.status, detalhe);
     return res.status(500).json({ error: 'Erro ao salvar mensagem.', status: r.status, detalhe });
   }
+
+  return res.status(200).json({ ok: true });
