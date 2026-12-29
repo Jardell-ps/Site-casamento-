@@ -4,22 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Karina &amp; Jardel — 28.08.2027</title>
+  <meta name="description" content="Site oficial do casamento de Karina & Jardel — 28 de agosto de 2027, Mantena – MG." />
+  <meta property="og:title" content="Karina &amp; Jardel — 28.08.2027" />
+  <meta property="og:description" content="Confirmação de presença, local, lista de presentes via PIX e recados." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="igreja.jpg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
     :root {
       --bg-cream: #f8f5ef;
       --card-bg: #fffdf9;
-      --olive: #68734d;
+      --olive: #5f6a46;
       --olive-light: #8d9773;
       --olive-soft: #e6ebdc;
-      --text-main: #3e4237;
-      --text-muted: #6c7063;
+      --text-main: #3b3f35;
+      --text-muted: #64685c;
       --border: #c5cbb5;
-      --danger: #9e4747;
-      --success: #4a6b4e;
+      --danger: #943d3d;
+      --success: #3e6143;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,43 +50,44 @@
       color: var(--olive);
     }
 
+    section[id] { scroll-margin-top: 72px; }
+
     nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(248, 245, 239, 0.96);
+      background: rgba(248, 245, 239, 0.94);
       backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(104, 115, 77, 0.18);
-      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid rgba(95, 106, 70, 0.18);
+      padding: 0.7rem 0.75rem;
     }
     nav ul {
       list-style: none;
       display: flex;
       flex-wrap: nowrap;
-      justify-content: safe center;
       overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      gap: 0.85rem 1.2rem;
+      justify-content: center;
+      gap: 0.5rem 1.25rem;
       max-width: 960px;
       margin: 0 auto;
     }
     nav ul::-webkit-scrollbar { display: none; }
     nav li { flex: 0 0 auto; }
     nav a {
-      display: inline-block;
-      padding: 0.25rem 0.15rem;
-      white-space: nowrap;
       text-decoration: none;
       font-size: 0.74rem;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       color: var(--olive);
-      font-weight: 500;
-      transition: opacity 0.2s;
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 0.25rem 0.1rem;
     }
-    nav a:hover { opacity: 0.65; }
-    section[id] { scroll-margin-top: 68px; }
+    nav a:hover, nav a:focus-visible { opacity: 0.7; outline: none; }
+    @media (max-width: 680px) {
+      nav ul { justify-content: flex-start; padding-inline: 0.25rem; }
+    }
 
     .container {
       max-width: 980px;
@@ -94,15 +102,17 @@
       padding: 3.5rem 2rem 2.5rem;
       margin: 0 auto 2.5rem;
       text-align: center;
-      box-shadow: 0 12px 32px rgba(62, 66, 55, 0.05);
+      box-shadow: 0 12px 32px rgba(59, 63, 53, 0.05);
       max-width: 720px;
     }
-
     .card-arco.compact {
       border-radius: 160px 160px 16px 16px;
-      padding: 2.8rem 1.5rem 2rem;
+      padding: 2.6rem 1.5rem 2rem;
       margin-bottom: 0;
       height: 100%;
+    }
+    @media (max-width: 720px) {
+      .card-arco { padding: 2.7rem 1.25rem 2rem; border-radius: 140px 140px 14px 14px; }
     }
 
     .monograma {
@@ -119,7 +129,6 @@
       letter-spacing: 0.06em;
       margin-bottom: 0.5rem;
     }
-
     .hero-date {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.45rem;
@@ -128,7 +137,6 @@
       color: var(--olive);
       margin-bottom: 1.2rem;
     }
-
     .versiculo {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
@@ -167,7 +175,7 @@
     }
 
     .section-title {
-      font-size: 2.2rem;
+      font-size: 2.1rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       margin-bottom: 0.4rem;
@@ -175,56 +183,27 @@
     .section-sub {
       font-size: 0.88rem;
       color: var(--text-muted);
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.5rem;
     }
 
-    .church-photo-wrap {
-      margin: 0.8rem auto 1.2rem;
+    .photo-wrap {
+      width: 100%;
       max-width: 340px;
-      border-radius: 120px 120px 12px 12px;
+      aspect-ratio: 16 / 10;
+      margin: 0 auto 1rem;
+      border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border);
-      box-shadow: 0 8px 22px rgba(62, 66, 55, 0.08);
+      background: var(--bg-cream);
     }
-    .church-photo-wrap img {
+    .photo-wrap img {
       width: 100%;
-      height: 290px;
+      height: 100%;
       object-fit: cover;
-      object-position: center;
       display: block;
     }
 
-    .pinned-message {
-      background: var(--olive-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.2rem 1.4rem;
-      margin: 0 auto 1.6rem;
-      max-width: 540px;
-      text-align: center;
-      color: var(--text-main);
-    }
-    .pinned-badge {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--olive);
-      margin-bottom: 0.4rem;
-    }
-    .pinned-message p {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.18rem;
-      color: var(--olive);
-      line-height: 1.5;
-    }
-
-    .calendar-wrap {
-      max-width: 340px;
-      margin: 1.4rem auto 1.5rem;
-    }
+    .calendar-wrap { max-width: 340px; margin: 1.4rem auto 1.5rem; }
     .calendar-month {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.5rem;
@@ -240,23 +219,9 @@
       font-size: 0.86rem;
       color: var(--olive);
     }
-    .cal-head {
-      font-weight: 600;
-      font-size: 0.78rem;
-      padding-bottom: 0.35rem;
-    }
-    .cal-day {
-      height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-    }
-    .cal-day.active {
-      background: var(--olive-light);
-      color: #fff;
-      font-weight: 700;
-    }
+    .cal-head { font-weight: 600; font-size: 0.78rem; padding-bottom: 0.35rem; }
+    .cal-day { height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+    .cal-day.active { background: var(--olive-light); color: #fff; font-weight: 700; }
 
     .grid-2 {
       display: grid;
@@ -264,62 +229,106 @@
       gap: 1.5rem;
       margin-bottom: 2.5rem;
     }
-    @media (max-width: 720px) {
-      .grid-2 { grid-template-columns: 1fr; }
-      .card-arco { padding: 2.8rem 1.25rem 2rem; border-radius: 140px 140px 14px 14px; }
-    }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
 
-    .palette {
+    .tip-item { margin: 1rem auto; max-width: 420px; font-size: 0.92rem; color: var(--olive); }
+    .tip-item strong { display: block; font-size: 0.96rem; margin-bottom: 0.15rem; }
+
+    .pix-box {
+      max-width: 520px;
+      margin: 0 auto 1.5rem;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem;
+      text-align: left;
+    }
+    .pix-row {
       display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      margin: 1.2rem 0 0.8rem;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px dashed rgba(95, 106, 70, 0.22);
+      font-size: 0.9rem;
     }
-    .swatch {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid rgba(0, 0, 0, 0.15);
+    .pix-row:last-of-type { border-bottom: none; }
+    .pix-label { color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .pix-val { font-weight: 600; color: var(--olive); text-align: right; word-break: break-word; }
+
+    .quota-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.65rem;
+      max-width: 520px;
+      margin: 1rem auto 0;
+    }
+    .quota-btn {
+      padding: 0.65rem 0.75rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--olive);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .quota-btn:hover, .quota-btn.selected {
+      background: var(--olive-soft);
+      border-color: var(--olive);
     }
 
-    .tip-item {
-      margin: 1.1rem auto;
-      max-width: 380px;
-      font-size: 0.92rem;
+    .pinned-message {
+      background: var(--olive-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem 1.4rem;
+      margin: 0 auto 1.6rem;
+      max-width: 540px;
+    }
+    .pinned-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--olive);
+      margin-bottom: 0.35rem;
+    }
+    .pinned-message p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.18rem;
       color: var(--olive);
     }
-    .tip-item strong { display: block; font-size: 0.95rem; margin-bottom: 0.15rem; }
 
     .btn {
-      display: inline-block;
-      margin-top: 1rem;
-      padding: 0.8rem 1.6rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+      padding: 0.8rem 1.55rem;
       border: 1px solid var(--olive);
       border-radius: 999px;
       background: var(--olive);
       color: #fff;
+      font-family: inherit;
       font-size: 0.78rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      font-weight: 500;
+      font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      transition: background 0.2s, opacity 0.2s;
+      transition: opacity 0.2s, background 0.2s;
     }
-    .btn:hover { opacity: 0.88; }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-outline {
-      background: transparent;
-      color: var(--olive);
-    }
-    .btn-outline:hover { background: var(--olive-soft); }
+    .btn:hover:not(:disabled) { opacity: 0.9; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-outline { background: transparent; color: var(--olive); }
+    .btn-outline:hover:not(:disabled) { background: var(--olive-soft); }
 
-    form {
-      text-align: left;
-      max-width: 540px;
-      margin: 0 auto;
-    }
+    form { text-align: left; max-width: 540px; margin: 0 auto; }
     .form-group { margin-bottom: 1.15rem; }
     label {
       display: block;
@@ -343,16 +352,10 @@
       font-family: inherit;
       font-size: 0.92rem;
       color: var(--text-main);
-      outline: none;
-      transition: border-color 0.2s;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--olive); }
+    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(95, 106, 70, 0.28); border-color: var(--olive); }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 0.9rem;
-    }
+    .row-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0.9rem; }
     @media (max-width: 520px) { .row-2 { grid-template-columns: 1fr; } }
 
     .companion-box {
@@ -361,6 +364,7 @@
       border-radius: 10px;
       padding: 0.9rem;
       margin-top: 0.6rem;
+      margin-bottom: 1.15rem;
     }
 
     .status-msg {
@@ -374,84 +378,85 @@
     .status-msg.ok { display: block; background: #e8f1e8; color: var(--success); border: 1px solid #b9d4bb; }
     .status-msg.err { display: block; background: #f8e9e9; color: var(--danger); border: 1px solid #e0b9b9; }
 
-    footer {
-      text-align: center;
-      padding: 2rem 1rem 3rem;
-      font-size: 0.8rem;
-      color: var(--text-muted);
+    footer { text-align: center; padding: 2rem 1rem 3rem; font-size: 0.8rem; color: var(--text-muted); }
+
+    :root{--olive:#2b3311;--olive-light:#6d7748;--bg-cream:#f5f0e3;--card-bg:#f5f0e3;--border:#c9c2a8;--text-main:#35382a}
+    body{background:var(--bg-cream)}
+    nav{display:none}.container{max-width:none;padding:0}
+    .card-arco,.card-arco.compact{max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;background:var(--bg-cream);padding:4.5rem max(1.5rem,calc(50% - 280px))}
+    .grid-2{display:block;margin:0}.section-title{text-transform:none;letter-spacing:0;font-size:2.4rem!important}
+    .btn,.quota-btn{border-radius:2px}
+    .dark{background:var(--olive)!important;color:#eee9d8;text-align:left!important}.dark h2{color:#f5f0e3}
+    .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+    .names{font-size:3.6rem;line-height:1.05}.names span{display:block;font-style:italic;font-size:2.4rem}
+    .wreath{width:150px;margin:0 auto 1.5rem;display:block}
+    .line{width:80px;border-top:1px solid var(--olive-light);margin:1.5rem auto}
+    .big{font-family:'Cormorant Garamond',serif;font-size:3.2rem}
+    .photo-wrap{aspect-ratio:4/5}
+    #env{position:fixed;inset:0;z-index:200;overflow:hidden;background:#59602f;cursor:pointer;border:0;width:100%;transition:opacity .8s 1s,visibility 0s 1.8s}
+    #env i{position:absolute;inset:0;background:#636a38 url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22220%22><path transform=%22translate(60 77) rotate(52)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(184 101) rotate(245)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(39 23) rotate(34)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(5 102) rotate(281)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(74 195) rotate(30)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(56 133) rotate(274)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(92 70) rotate(88)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(27 67) rotate(109)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(6 164) rotate(133)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(69 49) rotate(84)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(79 74) rotate(321)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(187 95) rotate(44)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(155 86) rotate(343)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(99 129) rotate(127)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(45 63) rotate(242)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(71 22) rotate(280)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(76 1) rotate(149)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(146 180) rotate(159)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(195 130) rotate(99)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(105 108) rotate(306)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(73 110) rotate(231)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(41 59) rotate(156)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(66 11) rotate(41)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(11 118) rotate(320)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(71 132) rotate(273)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(165 120) rotate(358)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(87 37) rotate(344)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(50 17) rotate(211)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(51 162) rotate(323)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(112 70) rotate(94)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(91 111) rotate(301)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(82 162) rotate(285)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(50 82) rotate(51)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/><path transform=%22translate(15 181) rotate(117)%22 d=%22M0 0q9-9 22 0q-13 9-22 0M0 0h20%22 fill=%22none%22 stroke=%22%238d9668%22/></svg>');transition:transform 1.3s;filter:drop-shadow(0 6px 8px #0006)}
+    #env .t{clip-path:polygon(0 0,100% 0,50% 55%);background-color:#6b7240;z-index:2}
+    #env .b{clip-path:polygon(0 100%,50% 48%,100% 100%)}
+    #env b{position:absolute;z-index:3;left:50%;top:55%;translate:-50% -50%;width:130px;height:130px;border-radius:47% 53% 50% 50%;background:radial-gradient(circle at 35% 30%,#efe2bd,#b9a574);box-shadow:0 6px 14px #0008,inset 0 0 0 9px #ffffff33;font:2.6rem/130px 'Cormorant Garamond',serif;color:#6e5e34;transition:opacity .4s}
+    #env small{position:absolute;z-index:3;bottom:9%;left:0;right:0;color:#f5f0e3;font-size:.9rem}
+    #env.open{opacity:0;visibility:hidden}#env.open .t{transform:translateY(-70%)}#env.open .b{transform:translateY(70%)}#env.open b{opacity:0}
+    #form-rsvp{display:none;margin-top:2rem}#form-rsvp.show{display:block}
+    #som{position:fixed;top:12px;right:12px;z-index:150;width:42px;height:42px;background:#f5f0e3dd;border:1px solid var(--border);font-size:1.1rem}
+    @media(prefers-reduced-motion:reduce){#env,#env i{transition:none}}
+
+    #local.grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    #local .card-arco.compact {
+      padding: 2.6rem 1.5rem 2rem;
+      height: 100%;
+    }
+
+    @media (max-width: 720px) {
+      #local.grid-2 {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
+<button id="env" aria-label="Abrir convite"><i class="b"></i><i class="t"></i><b>KJ</b><small>Toque para abrir</small></button>
+<button id="som" hidden aria-label="Música">♪</button><audio id="mus" src="thousand-years.mp3" loop preload="metadata"></audio>
 
-  <nav>
+  <nav aria-label="Navegação principal">
     <ul>
       <li><a href="#inicio">Início</a></li>
       <li><a href="#nosso-dia">Nosso Dia</a></li>
       <li><a href="#local">Cerimônia &amp; Festa</a></li>
-      <li><a href="#manual">Manual</a></li>
+      <li><a href="#presentes">Presentes &amp; PIX</a></li>
       <li><a href="#rsvp">Presença</a></li>
       <li><a href="#manual-mensagem">Mensagem</a></li>
     </ul>
   </nav>
 
-  <main class="container">
-
-    <section id="inicio" class="card-arco">
-      <div class="monograma">K &amp; J</div>
-      <h1 class="hero-title">Karina &amp; Jardel</h1>
-      <p class="hero-date">28 . 08 . 2027</p>
-      <p class="versiculo">
-        “Para que todos vejam, e saibam... que a mão do Senhor fez isto.”
-        <br /><small>(Isaías 41:20)</small>
-      </p>
-
-      <div class="countdown" aria-label="Contagem regressiva">
+  <main class="container"><section id="inicio" class="card-arco hero"><svg class="wreath" viewBox="-5 -5 210 210" aria-hidden="true"><circle cx="100" cy="100" r="82" fill="none" stroke="#8d9668"/><g transform="rotate(0 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(20 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(40 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(60 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(80 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(100 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(120 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(140 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(160 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(180 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(200 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(220 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(240 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(260 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(280 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(300 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(320 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(340 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><text x="100" y="118" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="56" font-style="italic" fill="#4a5228">K&amp;J</text></svg><p>Com a bênção de nossas famílias</p>
+<h1 class="names">Karina<span>&amp;</span>Jardel</h1><div class="line"></div><p>28 de agosto de 2027, 16h00</p>
+<p class="versiculo">“Para que todos vejam, e saibam... que a mão do Senhor fez isto.” (Isaías 41:20)</p></section>
+<section class="card-arco dark"><h2 class="section-title">Nossa história</h2><p>[Texto provisório] Contem aqui como se conheceram, o que mudou desde então e o momento do pedido.</p></section>
+<section class="card-arco"><div class="photo-wrap"><img src="casal.png" data-ph="casal" alt="Karina e Jardel"></div></section><section id="nosso-dia" class="card-arco dark"><p>O grande dia</p><p class="big">28 . 08</p><div class="countdown" aria-label="Contagem regressiva">
         <div class="count-box"><span id="cd-dias" class="count-num">000</span><span class="count-label">Dias</span></div>
         <div class="count-box"><span id="cd-horas" class="count-num">00</span><span class="count-label">Horas</span></div>
         <div class="count-box"><span id="cd-min" class="count-num">00</span><span class="count-label">Min</span></div>
         <div class="count-box"><span id="cd-seg" class="count-num">00</span><span class="count-label">Seg</span></div>
-      </div>
-    </section>
-
-    <section id="nosso-dia" class="card-arco">
-      <div class="monograma">K &amp; J</div>
-      <h2 class="section-title">Nosso Dia</h2>
-
-      <div class="calendar-wrap">
-        <div class="calendar-month">Agosto 2027</div>
-        <div class="calendar-grid">
-          <div class="cal-head">D</div><div class="cal-head">S</div><div class="cal-head">T</div>
-          <div class="cal-head">Q</div><div class="cal-head">Q</div><div class="cal-head">S</div><div class="cal-head">S</div>
-
-          <div class="cal-day">1</div><div class="cal-day">2</div><div class="cal-day">3</div>
-          <div class="cal-day">4</div><div class="cal-day">5</div><div class="cal-day">6</div><div class="cal-day">7</div>
-          <div class="cal-day">8</div><div class="cal-day">9</div><div class="cal-day">10</div>
-          <div class="cal-day">11</div><div class="cal-day">12</div><div class="cal-day">13</div><div class="cal-day">14</div>
-          <div class="cal-day">15</div><div class="cal-day">16</div><div class="cal-day">17</div>
-          <div class="cal-day">18</div><div class="cal-day">19</div><div class="cal-day">20</div><div class="cal-day">21</div>
-          <div class="cal-day">22</div><div class="cal-day">23</div><div class="cal-day">24</div>
-          <div class="cal-day">25</div><div class="cal-day">26</div><div class="cal-day">27</div><div class="cal-day active">28</div>
-          <div class="cal-day">29</div><div class="cal-day">30</div><div class="cal-day">31</div>
-        </div>
-      </div>
-
-      <p class="serif" style="font-size: 1.25rem; color: var(--olive);">
-        Local: Paróquia Santo Antônio<br />
-        Mantena – MG
-      </p>
-    </section>
-
-    <section id="local" class="grid-2">
+      </div></section><section id="local" class="grid-2">
       <div class="card-arco compact">
         <h2 class="section-title" style="font-size: 1.75rem;">Cerimônia</h2>
         <p class="section-sub">28 de agosto de 2027 • 16h00</p>
-
-        <div class="church-photo-wrap">
-          <img src="igreja.jpg" alt="Fachada da Paróquia Santo Antônio em Mantena - MG" />
+        <div class="photo-wrap">
+          <img src="igreja.jpg" alt="Paróquia Santo Antônio em Mantena" loading="lazy" />
         </div>
-
-        <p style="font-size: 0.92rem; margin-bottom: 0.8rem;">
+        <p style="font-size: 0.92rem; margin-bottom: 0.6rem;">
           <strong>Paróquia Santo Antônio</strong><br />
           Centro, Mantena – MG
         </p>
@@ -464,88 +469,34 @@
       <div class="card-arco compact">
         <h2 class="section-title" style="font-size: 1.75rem;">Recepção</h2>
         <p class="section-sub">Logo após a cerimônia</p>
-
-        <div class="church-photo-wrap">
-          <img src="local.jpeg" alt="Ambiente da recepção do casamento de Karina e Jardel" />
+        <div class="photo-wrap">
+          <img src="local.jpeg" alt="Ambiente da recepção do casamento" loading="lazy" />
         </div>
-
-        <p style="font-size: 0.92rem; margin-bottom: 0.8rem;">
-          <strong>Local em definição</strong><br />
-          Endereço provisório: Paróquia Santo Antônio, Mantena – MG
+        <p style="font-size: 0.92rem; margin-bottom: 0.6rem;">
+          <strong>R. Manoel Brás Ribeiro, 332–362</strong><br />
+          Mantena – MG, 35290-000
         </p>
         <a class="btn btn-outline" target="_blank" rel="noopener"
-           href="https://www.google.com/maps/search/?api=1&query=Par%C3%B3quia+Santo+Ant%C3%B4nio+Mantena+MG">
+           href="https://www.google.com/maps/search/?api=1&query=Rua+Manoel+Bras+Ribeiro+332+Mantena+MG">
           Ver no Mapa
         </a>
       </div>
-    </section>
-
-    <section id="manual" class="grid-2">
-      <div class="card-arco compact">
-        <div class="monograma">K &amp; J</div>
-        <h2 class="section-title" style="font-size: 1.85rem;">Madrinhas</h2>
-        <p style="font-size: 0.92rem; color: var(--olive); margin-top: 0.6rem;">
-          Para o nosso dia, escolha um vestido longo, na cor de sua preferência! Queremos uma celebração alegre e colorida, então fique à vontade para escolher a tonalidade que mais combine com você. Pedimos apenas que evite branco e cores muito escuras, como o preto.
-        </p>
-        <div class="palette" aria-label="Sugestão de cores alegres">
-          <span class="swatch" style="background:#6f7d58;" title="Verde oliva"></span>
-          <span class="swatch" style="background:#d98a5f;" title="Terracota"></span>
-          <span class="swatch" style="background:#b04263;" title="Fúcsia"></span>
-          <span class="swatch" style="background:#b59ec7;" title="Lavanda"></span>
-          <span class="swatch" style="background:#ebd37a;" title="Amarelo suave"></span>
-          <span class="swatch" style="background:#8cb4d8;" title="Azul serenity"></span>
-          <span class="swatch" style="background:#cf99a3;" title="Rosa antigo"></span>
-        </div>
-      </div>
-
-      <div class="card-arco compact">
-        <div class="monograma">K &amp; J</div>
-        <h2 class="section-title" style="font-size: 1.85rem;">Padrinhos</h2>
-        <p style="font-size: 0.92rem; color: var(--olive); margin-top: 0.6rem;">
-          Sugerimos para o nosso dia um terno preto, camisa social branca e gravata preta.
-        </p>
-        <div class="palette" aria-label="Paleta padrinhos">
-          <span class="swatch" style="background:#1a1a1a; width:38px; height:38px;" title="Terno e gravata pretos"></span>
-          <span class="swatch" style="background:#ffffff; width:38px; height:38px; border:1.5px dashed #333;" title="Camisa branca"></span>
-        </div>
-      </div>
-    </section>
-
-    <section class="card-arco">
-      <div class="monograma">K &amp; J</div>
-      <h2 class="section-title" style="font-size: 1.95rem;">Para o Grande Dia</h2>
-      <div class="tip-item">
-        <strong>Antecedência</strong>
-        Pedimos que cheguem com 30 minutos de antecedência, ou seja, às 15h30.
-      </div>
-      <div class="tip-item">
-        <strong>Registre cada momento</strong>
-        Tirem muitas fotos e compartilhem conosco!
-      </div>
-      <div class="tip-item">
-        <strong>Aproveitem</strong>
-        E o mais importante: divirtam-se muito!
-      </div>
-    </section>
-
-    <section id="rsvp" class="card-arco">
-      <div class="monograma">K &amp; J</div>
-      <h2 class="section-title" style="font-size: 1.95rem;">Confirmação de Presença</h2>
-      <p class="section-sub">
-        Preencha seus dados abaixo para confirmar sua presença.
-      </p>
+    </section><section class="card-arco dark"><h2 class="section-title">Para o grande dia</h2>
+<p>Cheguem às 15h30, 30 minutos antes.</p><br></section><section id="rsvp" class="card-arco">
+      <h2 class="section-title">Você vem?</h2><p class="section-sub">Será uma alegria celebrar este momento ao seu lado.</p><button type="button" class="btn" onclick="document.getElementById('form-rsvp').classList.add('show');this.hidden=true">Confirmar presença</button>
 
       <form id="form-rsvp">
         <div class="form-group">
           <label for="rsvp-nome">Nome completo *</label>
-          <input id="rsvp-nome" type="text" required maxlength="120" placeholder="Ex: Maria Clara Souza" />
+          <input id="rsvp-nome" type="text" required autocomplete="name" placeholder="Ex: Karina Silva" />
         </div>
 
         <div class="form-group">
           <label for="rsvp-telefone">Telefone / WhatsApp *</label>
-          <input id="rsvp-telefone" type="tel" required placeholder="(33) 99999-9999" maxlength="15" />
+          <input id="rsvp-telefone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="(33) 99999-9999" maxlength="15" />
         </div>
 
+        <div class="form-group"><label for="rsvp-vem">Você vai?</label><select id="rsvp-vem"><option value="sim">Sim, estarei lá</option><option value="nao">Não poderei ir</option></select></div>
         <div class="form-group row-2">
           <div>
             <label for="rsvp-vai-acomp">Vai levar acompanhante(s)?</label>
@@ -556,73 +507,78 @@
           </div>
           <div id="qtd-acomp-wrap" style="display:none;">
             <label for="rsvp-qtd-acomp">Quantos acompanhantes?</label>
-            <input id="rsvp-qtd-acomp" type="number" inputmode="numeric" min="1" max="10" value="1" />
+            <input id="rsvp-qtd-acomp" type="number" inputmode="numeric" min="1" max="4" value="1" />
           </div>
         </div>
 
         <div id="acomp-nomes-container" style="display:none;" class="companion-box"></div>
 
-        <div class="form-group" style="margin-top: 1.15rem;">
-          <label for="rsvp-msg">Mensagem para os noivos (opcional)</label>
-          <textarea id="rsvp-msg" rows="3" maxlength="1000" placeholder="Deixe uma palavra de carinho para Karina &amp; Jardel..."></textarea>
+        <div class="form-group">
+          <label for="rsvp-msg">Observação ou recado (opcional)</label>
+          <textarea id="rsvp-msg" rows="3" placeholder="Alguma observação para os noivos..."></textarea>
         </div>
 
         <div style="text-align:center;">
-          <button id="btn-rsvp" type="submit" class="btn">Confirmar presença</button>
+          <button type="submit" id="btn-rsvp" class="btn">Confirmar presença</button>
         </div>
         <div id="rsvp-status" class="status-msg" role="status" aria-live="polite"></div>
       </form>
-    </section>
+    </section><section id="presentes" class="card-arco">
+      <h2 class="section-title" style="font-size: 1.95rem;">Presentes &amp; PIX</h2>
+      <p class="section-sub">
+        Sua presença é o nosso maior presente. Se desejar nos abençoar em dinheiro, utilize a chave PIX abaixo.
+      </p>
 
-    <section id="manual-mensagem" class="card-arco">
-      <div class="monograma">K &amp; J</div>
+      <div class="pix-box">
+        <div class="pix-row"><span class="pix-label">Chave PIX (Telefone)</span><span class="pix-val" id="pix-key">27996556611</span></div>
+        <div class="pix-row"><span class="pix-label">Titular</span><span class="pix-val">Jardel Pereira da Silva</span></div>
+        <div class="pix-row"><span class="pix-label">Instituição</span><span class="pix-val">Banco Itaú</span></div>
+        <div class="pix-row"><span class="pix-label">Cota selecionada</span><span class="pix-val" id="pix-quota-label">Livre</span></div>
+      </div>
+
+      <div class="quota-grid" role="group" aria-label="Sugestões de valor simbólico">
+        <button type="button" class="quota-btn" data-quota="Café da manhã (R$ 100)">Café • R$ 100</button>
+        <button type="button" class="quota-btn" data-quota="Jantar a dois (R$ 250)">Jantar • R$ 250</button>
+        <button type="button" class="quota-btn" data-quota="Lua de mel (R$ 500)">Lua de mel • R$ 500</button>
+        <button type="button" class="quota-btn selected" data-quota="Livre">Valor livre</button>
+      </div>
+
+      <button type="button" id="btn-copy-pix" class="btn">Copiar chave PIX</button>
+      <div id="pix-status" class="status-msg" role="status" aria-live="polite"></div>
+    </section><section id="manual-mensagem" class="card-arco">
       <h2 class="section-title" style="font-size: 1.95rem;">Deixe uma Mensagem</h2>
 
-      <div class="pinned-message" aria-label="Mensagem fixada dos noivos">
-        <span class="pinned-badge">📌 Mensagem fixada</span>
-        <p>
-          “Para que todos vejam, e saibam... que a mão do Senhor fez isto.” — Isaías 41:20
-          <br />
-          <small style="font-family: 'Montserrat', sans-serif; font-style: normal; font-size: 0.85rem; color: var(--text-muted);">
-            Se quiser nos deixar uma palavra de carinho ou bênção para esta nova etapa, escreva abaixo.
-          </small>
-        </p>
+      <div class="pinned-message">
+        <span class="pinned-badge">Mensagem fixada</span>
+        <p>“Para que todos vejam, e saibam... que a mão do Senhor fez isto.” — Isaías 41:20</p>
       </div>
 
       <form id="form-mensagem">
         <div class="form-group">
           <label for="msg-nome">Nome completo *</label>
-          <input id="msg-nome" type="text" required maxlength="120" placeholder="Ex: Maria Clara Souza" />
+          <input id="msg-nome" type="text" required autocomplete="name" placeholder="Ex: Jardel Silva" />
         </div>
 
         <div class="form-group">
           <label for="msg-telefone">Telefone / WhatsApp (opcional)</label>
-          <input id="msg-telefone" type="tel" placeholder="(33) 99999-9999" maxlength="15" />
+          <input id="msg-telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(33) 99999-9999" maxlength="15" />
         </div>
 
         <div class="form-group">
           <label for="msg-texto">Mensagem para os noivos *</label>
-          <textarea id="msg-texto" rows="4" required maxlength="1000" placeholder="Escreva sua mensagem de carinho..."></textarea>
+          <textarea id="msg-texto" rows="4" required placeholder="Escreva sua mensagem de carinho..."></textarea>
         </div>
 
         <div style="text-align:center;">
-          <button id="btn-msg" type="submit" class="btn">Enviar mensagem</button>
+          <button type="submit" id="btn-msg" class="btn">Enviar mensagem</button>
         </div>
         <div id="msg-status" class="status-msg" role="status" aria-live="polite"></div>
       </form>
-    </section>
+    </section></main>
 
-  </main>
-
-  <footer>
-    <p class="serif" style="font-size:1.3rem; color: var(--olive);">Karina &amp; Jardel</p>
-    <p>28 de agosto de 2027 • Mantena – MG</p>
-  </footer>
+  <footer style="padding:3rem 0 0"><p class="big" style="font-size:1.6rem">Esperamos celebrar este dia com você.</p><svg class="wreath" viewBox="-5 -5 210 210" aria-hidden="true"><circle cx="100" cy="100" r="82" fill="none" stroke="#8d9668"/><g transform="rotate(0 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(20 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(40 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(60 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(80 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(100 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(120 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(140 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(160 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(180 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(200 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(220 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(240 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(260 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(280 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(300 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(320 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><g transform="rotate(340 100 100)"><path d="M100 18q10-8 18-1q-10 8-18 1M100 18q-8-12-1-18q9 8 1 18" fill="#8d9668"/></g><text x="100" y="118" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="56" font-style="italic" fill="#4a5228">K&amp;J</text></svg><svg viewBox="0 0 400 90" width="100%" aria-hidden="true"><path d="M0 60Q90 10 190 55T400 40V90H0Z" fill="#b9bc97"/><path d="M0 75Q120 40 250 72T400 65V90H0Z" fill="#7d8552"/></svg></footer>
 
   <script>
-    // ==============================
-    // 1. SUPABASE + GOOGLE SHEETS
-    // ==============================
     const SUPABASE_URL = 'https://hpjhiozgdshgaxszznxc.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ukH9YqD5SdBTPXtG3xbc8A_lkwJIW0M';
     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbze5lWf1hExFGXeA6ROn3Nlt-ohDIoZ9_ewvzfTSYH-GtVseJ7x7YyAt5XmcNqnQP6t7Q/exec';
@@ -632,38 +588,9 @@
       SUPABASE_URL.startsWith('http') &&
       SUPABASE_PUBLISHABLE_KEY &&
       !SUPABASE_PUBLISHABLE_KEY.startsWith('SUA_')
-        ? window.supabase.createClient(
-            SUPABASE_URL.trim().replace(/\/+$/, ''),
-            SUPABASE_PUBLISHABLE_KEY.trim()
-          )
+        ? window.supabase.createClient(SUPABASE_URL.trim().replace(/\/+$/, ''), SUPABASE_PUBLISHABLE_KEY.trim())
         : null;
 
-    function createSubmissionId() {
-      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
-        return window.crypto.randomUUID();
-      }
-      return 'sub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
-    }
-
-    function enviarParaPlanilha(table, record, submissionId) {
-      if (!GOOGLE_SCRIPT_URL || !GOOGLE_SCRIPT_URL.startsWith('http')) return;
-      fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          table,
-          submission_id: submissionId,
-          record: { ...record, created_at: new Date().toISOString() }
-        })
-      })
-        .then(() => console.log(`[Planilha] Requisição enviada para "${table}"`))
-        .catch((err) => console.error('[Planilha] Falha ao enviar:', err));
-    }
-
-    // ==============================
-    // 2. CONTAGEM REGRESSIVA
-    // ==============================
     const targetDate = new Date('2027-08-28T16:00:00-03:00').getTime();
     function updateCountdown() {
       const diff = Math.max(0, targetDate - Date.now());
@@ -675,9 +602,6 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // ==============================
-    // 3. MÁSCARA DE TELEFONE
-    // ==============================
     function applyPhoneMask(input) {
       input.addEventListener('input', () => {
         let v = input.value.replace(/\D/g, '').slice(0, 11);
@@ -690,39 +614,52 @@
     applyPhoneMask(document.getElementById('rsvp-telefone'));
     applyPhoneMask(document.getElementById('msg-telefone'));
 
-    // ==============================
-    // 4. ACOMPANHANTES
-    // ==============================
+    const quotaLabel = document.getElementById('pix-quota-label');
+    document.querySelectorAll('.quota-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.quota-btn').forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        quotaLabel.textContent = btn.dataset.quota;
+      });
+    });
+
+    function setStatus(el, msg, type) {
+      el.textContent = msg;
+      el.className = `status-msg ${type}`;
+    }
+
+    document.getElementById('btn-copy-pix').addEventListener('click', async () => {
+      const key = document.getElementById('pix-key').textContent.trim();
+      const statusEl = document.getElementById('pix-status');
+      try {
+        await navigator.clipboard.writeText(key);
+        setStatus(statusEl, `Chave PIX (${key}) copiada. Confira o titular Jardel Pereira da Silva no Itaú.`, 'ok');
+      } catch {
+        setStatus(statusEl, `Copie manualmente a chave PIX: ${key}`, 'ok');
+      }
+    });
+
     const selVai = document.getElementById('rsvp-vai-acomp');
     const wrapQtd = document.getElementById('qtd-acomp-wrap');
     const inputQtd = document.getElementById('rsvp-qtd-acomp');
     const containerNomes = document.getElementById('acomp-nomes-container');
 
-    function renderCompanionInputs(normalizeValue = false) {
+    function renderCompanionInputs() {
       const show = selVai.value === 'sim';
       wrapQtd.style.display = show ? 'block' : 'none';
       containerNomes.style.display = show ? 'block' : 'none';
-      if (!show) {
-        containerNomes.innerHTML = '';
-        return;
-      }
+      if (!show) { containerNomes.innerHTML = ''; return; }
 
       const raw = inputQtd.value.trim();
-      if (raw === '') {
-        containerNomes.innerHTML = '';
-        return;
-      }
+      if (raw === '') return;
 
-      let qtd = parseInt(raw, 10);
-      if (Number.isNaN(qtd)) return;
+      const maxAttr = parseInt(inputQtd.max, 10);
+      const maxQtd = Number.isFinite(maxAttr) && maxAttr > 0 ? maxAttr : 10;
+      const parsed = parseInt(raw, 10);
+      const qtd = Math.min(maxQtd, Math.max(1, Number.isFinite(parsed) ? parsed : 1));
+      if (String(qtd) !== raw) inputQtd.value = qtd;
 
-      if (normalizeValue) {
-        qtd = Math.min(10, Math.max(1, qtd));
-        inputQtd.value = qtd;
-      } else if (qtd < 1 || qtd > 10) {
-        return;
-      }
-
+      const antes = [...containerNomes.querySelectorAll('input')].map((i) => i.value);
       containerNomes.innerHTML = '';
       for (let i = 1; i <= qtd; i++) {
         const div = document.createElement('div');
@@ -730,121 +667,144 @@
         div.style.marginBottom = i === qtd ? '0' : '0.75rem';
         div.innerHTML = `
           <label for="acomp-nome-${i}">Nome completo do acompanhante ${i} *</label>
-          <input id="acomp-nome-${i}" class="acomp-nome-input" type="text" required maxlength="120" placeholder="Nome completo" />
+          <input id="acomp-nome-${i}" class="acomp-nome-input" type="text" required placeholder="Nome completo" />
         `;
         containerNomes.appendChild(div);
+        div.querySelector('input').value = antes[i - 1] || '';
       }
     }
+    selVai.addEventListener('change', renderCompanionInputs);
+    inputQtd.addEventListener('input', renderCompanionInputs);
+    inputQtd.addEventListener('blur', () => {
+      if (selVai.value !== 'sim') return;
+      const maxAttr = parseInt(inputQtd.max, 10);
+      const maxQtd = Number.isFinite(maxAttr) && maxAttr > 0 ? maxAttr : 10;
+      const parsed = parseInt(inputQtd.value, 10);
+      inputQtd.value = Math.min(maxQtd, Math.max(1, Number.isFinite(parsed) ? parsed : 1));
+      renderCompanionInputs();
+    });
 
-    selVai.addEventListener('change', () => renderCompanionInputs(true));
-    inputQtd.addEventListener('input', () => renderCompanionInputs(false));
-    inputQtd.addEventListener('blur', () => renderCompanionInputs(true));
-    inputQtd.addEventListener('change', () => renderCompanionInputs(true));
-
-    function setStatus(el, msg, type) {
-      el.textContent = msg;
-      el.className = `status-msg ${type}`;
+    function createSubmissionId() {
+      return (crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
     }
 
-    // ==============================
-    // 5. ENVIO CONFIRMAÇÃO (RSVP)
-    // ==============================
-    const formRsvp = document.getElementById('form-rsvp');
-    const statusRsvp = document.getElementById('rsvp-status');
-    const btnRsvp = document.getElementById('btn-rsvp');
+    async function sendToSheet(table, record, submissionId) {
+      if (!GOOGLE_SCRIPT_URL.startsWith('http')) return;
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ table, submission_id: submissionId, record })
+      });
+    }
+
     let enviandoRsvp = false;
+    const formRsvp = document.getElementById('form-rsvp');
+    const btnRsvp = document.getElementById('btn-rsvp');
+    const statusRsvp = document.getElementById('rsvp-status');
 
     formRsvp.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (enviandoRsvp) return;
       enviandoRsvp = true;
+      btnRsvp.disabled = true;
 
       const vaiAcomp = selVai.value === 'sim';
       const acompanhantes = vaiAcomp
         ? Array.from(document.querySelectorAll('.acomp-nome-input')).map((i) => i.value.trim()).filter(Boolean)
         : [];
-
       const submissionId = createSubmissionId();
-      const payload = {
+
+      const record = {
+        submission_id: submissionId,
         nome: document.getElementById('rsvp-nome').value.trim(),
         telefone: document.getElementById('rsvp-telefone').value.trim(),
         vai_acompanhante: vaiAcomp,
         acompanhantes,
-        mensagem: document.getElementById('rsvp-msg').value.trim() || null
+        mensagem: ((document.getElementById('rsvp-vem').value === 'nao' ? '[NÃO PODERÁ IR] ' : '') + document.getElementById('rsvp-msg').value.trim()) || null,
+        created_at: new Date().toISOString()
       };
-
-      const textoOriginal = btnRsvp.textContent;
-      btnRsvp.disabled = true;
-      btnRsvp.textContent = 'Enviando...';
 
       try {
         if (supabaseClient) {
-          const { error } = await supabaseClient.from('confirmacao').insert([payload]);
+          const { error } = await supabaseClient.from('confirmacao').insert([{
+            nome: record.nome,
+            telefone: record.telefone,
+            vai_acompanhante: record.vai_acompanhante,
+            acompanhantes: record.acompanhantes,
+            mensagem: record.mensagem
+          }]);
           if (error) throw error;
         } else {
-          const lista = JSON.parse(localStorage.getItem('kj_confirmacao_privado') || '[]');
-          lista.push({ ...payload, created_at: new Date().toISOString() });
-          localStorage.setItem('kj_confirmacao_privado', JSON.stringify(lista));
+          throw new Error('sem banco');
         }
 
-        enviarParaPlanilha('confirmacao', payload, submissionId);
+        await sendToSheet('confirmacao', record, submissionId);
         formRsvp.reset();
-        renderCompanionInputs(true);
-        setStatus(statusRsvp, 'Presença confirmada com sucesso!', 'ok');
-      } catch (err) {
-        setStatus(statusRsvp, `Erro ao enviar: ${err.message || 'tente novamente em instantes.'}`, 'err');
+        renderCompanionInputs();
+        setStatus(statusRsvp, 'Resposta enviada. Obrigado!', 'ok');
+      } catch {
+        setStatus(statusRsvp, 'Não foi possível concluir agora. Tente novamente.', 'err');
       } finally {
-        btnRsvp.disabled = false;
-        btnRsvp.textContent = textoOriginal;
         enviandoRsvp = false;
+        btnRsvp.disabled = false;
       }
     });
 
-    // ==============================
-    // 6. ENVIO MENSAGEM
-    // ==============================
-    const formMsg = document.getElementById('form-mensagem');
-    const statusMsg = document.getElementById('msg-status');
-    const btnMsg = document.getElementById('btn-msg');
     let enviandoMsg = false;
+    const formMsg = document.getElementById('form-mensagem');
+    const btnMsg = document.getElementById('btn-msg');
+    const statusMsg = document.getElementById('msg-status');
 
     formMsg.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (enviandoMsg) return;
       enviandoMsg = true;
+      btnMsg.disabled = true;
 
       const submissionId = createSubmissionId();
-      const payload = {
+      const record = {
+        submission_id: submissionId,
         nome: document.getElementById('msg-nome').value.trim(),
         telefone: document.getElementById('msg-telefone').value.trim() || null,
-        mensagem: document.getElementById('msg-texto').value.trim()
+        mensagem: document.getElementById('msg-texto').value.trim(),
+        created_at: new Date().toISOString()
       };
-
-      const textoOriginal = btnMsg.textContent;
-      btnMsg.disabled = true;
-      btnMsg.textContent = 'Enviando...';
 
       try {
         if (supabaseClient) {
-          const { error } = await supabaseClient.from('mensagens').insert([payload]);
+          const { error } = await supabaseClient.from('mensagens').insert([{
+            nome: record.nome,
+            telefone: record.telefone,
+            mensagem: record.mensagem
+          }]);
           if (error) throw error;
         } else {
-          const lista = JSON.parse(localStorage.getItem('kj_mensagens_privado') || '[]');
-          lista.push({ ...payload, created_at: new Date().toISOString() });
-          localStorage.setItem('kj_mensagens_privado', JSON.stringify(lista));
+          throw new Error('sem banco');
         }
 
-        enviarParaPlanilha('mensagens', payload, submissionId);
+        await sendToSheet('mensagens', record, submissionId);
         formMsg.reset();
         setStatus(statusMsg, 'Mensagem enviada com carinho para Karina & Jardel!', 'ok');
-      } catch (err) {
-        setStatus(statusMsg, `Erro ao enviar: ${err.message || 'tente novamente em instantes.'}`, 'err');
+      } catch {
+        setStatus(statusMsg, 'Não foi possível enviar agora. Tente novamente.', 'err');
       } finally {
-        btnMsg.disabled = false;
-        btnMsg.textContent = textoOriginal;
         enviandoMsg = false;
+        btnMsg.disabled = false;
       }
     });
+
+    document.querySelectorAll('img').forEach((img) => {
+      const ph = () => { img.onerror = null; img.src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><rect width="400" height="500" fill="#e4e0cd"/><text x="200" y="250" text-anchor="middle" font-size="24" fill="#4a5228">${img.dataset.ph || 'Foto do local'}</text></svg>`); };
+      img.onerror = ph;
+      if (img.complete && !img.naturalWidth) ph();
+    });
+    const mus = document.getElementById('mus'), som = document.getElementById('som');
+    mus.addEventListener('loadedmetadata', () => (som.hidden = false));
+    som.onclick = () => (mus.paused ? mus.play() : mus.pause());
+    document.getElementById('env').onclick = (e) => { e.currentTarget.classList.add('open'); mus.play().catch(() => {}); };
   </script>
 </body>
 </html>
